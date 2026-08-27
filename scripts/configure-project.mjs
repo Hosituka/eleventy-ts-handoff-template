@@ -95,16 +95,16 @@ if (mode === "setup") {
 
 	console.log(`\n初期設定が完了しました: ${config.assetDirectory}`);
 	console.log("\n次に打つコマンド（2/3）:");
-	console.log("npm.cmd install");
+	console.log("npm install");
 	console.log("\n依存関係の導入後に打つコマンド（3/3）:");
-	console.log("npm.cmd run dev\n");
+	console.log("npm run dev\n");
 } else if (mode === "rename-assets") {
 	await renameAssetDirectory(config, projectName);
 	await writeJson(configPath, config);
 
 	console.log(`\nアセットディレクトリを ${config.assetDirectory} へ変更しました。`);
 	console.log("\n次に打つコマンド:");
-	console.log("npm.cmd run build\n");
+	console.log("npm run build\n");
 } else {
 	throw new Error("未対応の実行モードです。");
 }
